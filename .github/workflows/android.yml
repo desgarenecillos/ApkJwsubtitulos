@@ -19,8 +19,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - name: Corregir llamada Kotlin incompatible
-        run: sed -i 's/replaceFirst(Regex("^(pub|docid)", RegexOption.IGNORE_CASE)) { it.value.lowercase() }/replaceFirst(Regex("^(pub|docid)", RegexOption.IGNORE_CASE), raw.substringBefore("-").lowercase())/' JwSubtitles/app/src/main/java/com/example/jwsubs/LinkParser.kt
+      - name: Aplicar compatibilidad Kotlin
+        run: |
+          sed -i 's/replaceFirst(Regex("^(pub|docid)", RegexOption.IGNORE_CASE)) { it.value.lowercase() }/replaceFirst(Regex("^(pub|docid)", RegexOption.IGNORE_CASE), raw.substringBefore("-").lowercase())/' JwSubtitles/app/src/main/java/com/example/jwsubs/LinkParser.kt
+          sed -i 's/setQuery(/updateQuery(/g' JwSubtitles/app/src/main/java/com/example/jwsubs/MainViewModel.kt JwSubtitles/app/src/main/java/com/example/jwsubs/MainActivity.kt
       - name: Compilar APK de prueba
         working-directory: JwSubtitles
         run: gradle assembleDebug --stacktrace
