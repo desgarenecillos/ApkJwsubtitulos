@@ -23,6 +23,10 @@ jobs:
         run: |
           sed -i 's/replaceFirst(Regex("^(pub|docid)", RegexOption.IGNORE_CASE)) { it.value.lowercase() }/replaceFirst(Regex("^(pub|docid)", RegexOption.IGNORE_CASE), raw.substringBefore("-").lowercase())/' JwSubtitles/app/src/main/java/com/example/jwsubs/LinkParser.kt
           sed -i 's/setQuery(/updateQuery(/g' JwSubtitles/app/src/main/java/com/example/jwsubs/MainViewModel.kt JwSubtitles/app/src/main/java/com/example/jwsubs/MainActivity.kt
+      - name: Agregar rango de tiempo al enlace
+        run: |
+          echo 'ZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCnAgPSBQYXRoKCdKd1N1YnRpdGxlcy9hcHAvc3JjL21haW4vamF2YS9jb20vZXhhbXBsZS9qd3N1YnMvTWFpblZpZXdNb2RlbC5rdCcpCnMgPSBwLnJlYWRfdGV4dCgpCmEgPSByJ3JldHVybiAiJHtpLnRpdGxlfSBbJHtWdHQuZm10KHMuZmlyc3QoKS5zdGFydE1zKX3igJMke1Z0dC5mbXQocy5sYXN0KCkuZW5kTXMpfV1cbiR7dmlkZW9MaW5rKCl9IicKYiA9ICcnJ2Z1biB0aW1lc3RhbXAobXM6IExvbmcpOiBTdHJpbmcgewogICAgICAgICAgICB2YWwgdCA9IG1zIC8gMTAwMAogICAgICAgICAgICByZXR1cm4gIiUwMmQ6JTAyZDolMDJkLiUwM2QiLmZvcm1hdCh0IC8gMzYwMCwgKHQgJSAzNjAwKSAvIDYwLCB0ICUgNjAsIG1zICUgMTAwMCkKICAgICAgICB9CiAgICAgICAgcmV0dXJuICIke3ZpZGVvTGluaygpfSZ0cz0ke3RpbWVzdGFtcChzLmZpcnN0KCkuc3RhcnRNcyl9LSR7dGltZXN0YW1wKHMubGFzdCgpLmVuZE1zKX0iJycnCmFzc2VydCBhIGluIHMKcyA9IHMucmVwbGFjZShhLCBiKQphMiA9IHInZnVuIHNoYXJlVGV4dCgpOiBTdHJpbmcgPSAiJHtzZWxlY3Rpb25UZXh0KCl9XG5cbuKAlCAke2luZm8/LnRpdGxlfVxuJHt2aWRlb0xpbmsoKX0iJwpiMiA9IHInZnVuIHNoYXJlVGV4dCgpOiBTdHJpbmcgPSAiJHtzZWxlY3Rpb25UZXh0KCl9XG5cbuKAlCAke2luZm8/LnRpdGxlfVxuJHtzZWN0aW9uUmVmKCl9IicKYXNzZXJ0IGEyIGluIHMKcC53cml0ZV90ZXh0KHMucmVwbGFjZShhMiwgYjIpKQo=' | base64 -d > /tmp/change_timestamp.py
+          python3 /tmp/change_timestamp.py
       - name: Compilar APK de prueba
         working-directory: JwSubtitles
         run: gradle assembleDebug --stacktrace
